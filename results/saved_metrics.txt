@@ -1,0 +1,70 @@
+Historical notebook outputs (selected cells; not a new run).
+
+--- Original cell index 9 (zero-based) ---
+Images present both in captions.txt and on disk: 8091
+Subset: 4000 images, 20000 (image, caption) pairs
+
+
+--- Original cell index 14 (zero-based) ---
+Vocabulary size: 2081
+First 15 tokens: ['<pad>', '<start>', '<end>', '<unk>', '2', '3', '4', '6', '8', 'a', 'about', 'above', 'across', 'act', 'action']
+
+
+--- Original cell index 19 (zero-based) ---
+Train pairs: 18000  |  Val pairs: 2000
+
+
+--- Original cell index 30 (zero-based) ---
+Soft-attention decoder: 10.13 M trainable parameters
+
+
+--- Original cell index 62 (zero-based) ---
+
+=== FINAL REPORT — validation set ===
+
+                                 Model Decoding Val loss Val acc. BLEU-1 BLEU-2 BLEU-3 BLEU-4
+   No-Attention baseline (Show & Tell)   greedy    3.655   29.28%  43.99   7.95   1.44   0.37
+     Soft Attention (paper main model)   greedy    3.222   39.58%  59.01  41.62  28.46  19.16
+     Soft Attention (paper main model)   beam=5    3.222   39.58%  60.51  43.40  30.53  20.61
+Hard Attention (REINFORCE, paper §4.1)   beam=5   35.289   38.18%  57.87  40.08  27.28  18.59
+
+
+--- Original cell index 67 (zero-based) ---
+Fine-tunable encoder: 14.96 M trainable parameters (was 0 before)
+
+
+--- Original cell index 75 (zero-based) ---
+GRU  decoder: 7.63 M trainable parameters
+LSTM decoder: 10.13 M trainable parameters
+=> GRU has 24.6% fewer parameters than LSTM
+
+
+--- Original cell index 77 (zero-based) ---
+[GRU] epoch  1  train loss=4.442 acc=28.51%  |  val loss=3.786 acc=35.31%
+[GRU] epoch  2  train loss=3.567 acc=36.20%  |  val loss=3.471 acc=37.78%
+[GRU] epoch  3  train loss=3.231 acc=39.64%  |  val loss=3.336 acc=38.82%
+[GRU] epoch  4  train loss=2.999 acc=42.32%  |  val loss=3.265 acc=39.31%
+[GRU] epoch  5  train loss=2.820 acc=44.73%  |  val loss=3.217 acc=39.94%
+[GRU] epoch  6  train loss=2.672 acc=46.75%  |  val loss=3.199 acc=40.01%
+[GRU] epoch  7  train loss=2.540 acc=48.83%  |  val loss=3.193 acc=40.17%
+[GRU] epoch  8  train loss=2.435 acc=50.43%  |  val loss=3.201 acc=40.25%
+[GRU] epoch  9  train loss=2.329 acc=52.16%  |  val loss=3.218 acc=39.69%
+[GRU] epoch 10  train loss=2.239 acc=53.74%  |  val loss=3.236 acc=39.69%
+[GRU] epoch 11  train loss=2.156 acc=55.28%  |  val loss=3.241 acc=39.47%
+>>> Early stopping at epoch 11.
+
+✓ Best GRU model reloaded — best val loss = 3.193
+
+
+--- Original cell index 79 (zero-based) ---
+Computing BLEU for the 2 new models...
+
+Evaluating Model 4 (Fine-Tuned Encoder)...
+  val loss=3.235  acc=39.73%
+  BLEU-1: 62.12
+  BLEU-2: 44.67
+  BLEU-3: 31.58
+  BLEU-4: 22.06
+
+Evaluating Model 5 (GRU Decoder)...
+
